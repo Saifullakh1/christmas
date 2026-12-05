@@ -28,6 +28,8 @@
     <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+	<!-- Snow css -->>
+	<link rel="stylesheet" href="{% static 'css/snow.css' %}">
 
     <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
@@ -36,6 +38,10 @@
 
 </head>
 <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
+	<canvas id="snow_canvas">
+		
+		
+	</canvas>
 
 	<!-- LOADER -->
     <div id="preloader">
@@ -459,5 +465,6 @@
 	<script src="{% static 'js/isotope.min.js' %}"></script>
 	<script src="{% static 'js/images-loded.min.js' %}"></script>
     <script src="{% static 'js/custom.js' %}"></script>
+	<script src="{% static 'js/snow.js' %}"></script>
 </body>
 </html>
