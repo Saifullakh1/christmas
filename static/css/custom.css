@@ -1,2 +1,176 @@
 
-/** ADD YOUR AWESOME CODES HERE **/
+/* Wish form */
+
+.wish-form-box {
+    background: white;
+    padding: 30px;
+    border-top: 5px solid #e91327;
+    border-radius: 6px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.wish-form-box p {
+    margin-bottom: 15px;
+}
+
+.wish-form label {
+    color: #e91327;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.wish-form .form-control:focus {
+    border-color: #e91327;
+    box-shadow: 0 0 0 3px rgba(233, 19, 39, 0.15);
+}
+
+.wish-form textarea {
+    resize: none;
+}
+
+/* Button */
+
+.wish-btn {
+    background: #e91327;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+    border-radius: 0 20px 0 20px;
+}
+
+.wish-btn:hover {
+    background: black;
+}
+
+/* Wishes animation */
+
+.wish-ticker {
+    height: 460px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+}
+
+.wish-track.is-animated {
+    animation: wish-scroll 30s linear infinite;
+}
+
+.wish-ticker:hover .wish-track {
+    animation-play-state: paused;
+}
+
+@keyframes wish-scroll {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* Wish cards */
+
+.wish-card {
+    background: white;
+    border-left: 5px solid #e91327;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px 20px 15px 55px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    position: relative;
+}
+
+.wish-card::before {
+    content: "\201C";
+    position: absolute;
+    left: 15px;
+    top: 0;
+    font-size: 60px;
+    color: #e91327;
+    opacity: 0.35;
+}
+
+.wish-card h4 {
+    color: #e91327;
+    margin-bottom: 8px;
+}
+
+/* Deals slider */
+
+.deals-ticker {
+    overflow: hidden;
+    padding: 10px 0;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.deals-track {
+    display: flex;
+    width: max-content;
+}
+
+.deals-track.is-animated {
+    animation: deals-scroll 40s linear infinite;
+}
+
+@keyframes deals-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.deal-slide {
+    flex: 0 0 auto;
+    width: 420px;
+    margin-right: 30px;
+}
+
+.deal-slide .effect-service {
+    width: 100%;
+    margin: 0;
+}
+
+.deal-slide .effect-service img {
+    width: 100%;
+}
+
+@media (max-width: 576px) {
+    .deal-slide {
+        width: 280px;
+    }
+}
+
+/* Snow */
+
+.snowflake {
+    position: fixed;
+    top: -30px;
+    color: white;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    z-index: 9998;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Stop animations if user prefers less movement */
+
+@media (prefers-reduced-motion: reduce) {
+    .wish-track.is-animated,
+    .deals-track.is-animated {
+        animation: none;
+    }
+}
