@@ -141,57 +141,6 @@
 				</div>
 			</div>
 		</div>
-
-		<div class="about-a1" style="padding-top: 50px; padding-bottom: 50px;">
-    	<div class="container">
-        	<div class="row">
-            	<div class="col-lg-12">
-                	<div class="title-box">
-                    	<h2>Leave a Wish</h2>
-                	</div>
-            	</div>
-        	</div>
-
-        	<div class="row align-items-start">
-            	<div class="col-lg-6 col-md-6 col-sm-12">
-                	<div class="wish-form-box">
-                    	<form method="post" class="wish-form">
-                        	{% csrf_token %}
-                        	{{ form.as_p }}
-                        	<button type="submit" class="wish-btn">Send Wish</button>
-                    	</form>
-                	</div>
-            	</div>
-
-            	<div class="col-lg-6 col-md-6 col-sm-12">
-                	<div class="wish-ticker">
-                    	<div class="wish-track {% if wishes|length > 3 %}is-animated{% endif %}">
-                        	{% for wish in wishes %}
-                            	<div class="wish-card">
-                                	<h4>{{ wish.author }}</h4>
-                                	<p>{{ wish.wish }}</p>
-                                	<small>{{ wish.data_of_wish|date:"M d, Y H:i" }}</small>
-                            	</div>
-                        	{% empty %}
-                            	<p>No wishes yet. Be the first!</p>
-                        	{% endfor %}
-
-                        	{% if wishes|length > 3 %}
-                            	{% for wish in wishes %}
-                                	<div class="wish-card" aria-hidden="true">
-                                    	<h4>{{ wish.author }}</h4>
-                                    	<p>{{ wish.wish }}</p>
-                                    	<small>{{ wish.data_of_wish|date:"M d, Y H:i" }}</small>
-                                	</div>
-                            	{% endfor %}
-                        	{% endif %}
-                    	</div>
-                	</div>
-            	</div>
-        	</div>
-    	</div>
-	</div>
-
 	</div>
 	<!-- wish us -->
 	
@@ -205,40 +154,22 @@
 					</div>
 				</div>
 			</div>
-
 			
-	<div class="deals-ticker">
-    	<div class="deals-track {% if deals|length > 2 %}is-animated{% endif %}">
-        	{% for deal in deals %}
-            	<div class="deal-slide">
-                	<figure class="effect-service">
-                    	<img src="{{ deal.image.url }}" alt="{{ deal.title }}" />
-                    	<figcaption>
-                        	<h2>{{ deal.title }}</h2>
-                        	<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                        	<a href="#">View more</a>
-                    	</figcaption>
-                	</figure>
-            	</div>
-        	{% endfor %}
-
-        	{% if deals|length > 2 %}
-            	{% for deal in deals %}
-                	<div class="deal-slide" aria-hidden="true">
-                    	<figure class="effect-service">
-                        	<img src="{{ deal.image.url }}" alt="{{ deal.title }}" />
-                        	<figcaption>
-                            	<h2>{{ deal.title }}</h2>
-                            	<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-                            	<a href="#">View more</a>
-                        	</figcaption>
-                    	</figure>
-                	</div>
-            	{% endfor %}
-        	{% endif %}
-    	</div>
-	</div>
-
+			<div class="row">
+				{% for deal in deals %}
+				<div class="col-lg-6 col-sm-6">
+					<figure class="effect-service">
+						<img src="{{ deal.image.url }}" alt="{{ deal.title }}" />
+						<figcaption>
+    						<h2>{{ deal.title }}</h2>
+    						<h3>{{ deal.deal_name }}</h3>
+    						<p>{{ deal.description }}</p>
+    						<a href="#">View more</a>
+						</figcaption>
+					</figure>
+				</div>
+				{% endfor %}
+			</div>	
 		</div>
 	</div>
 	<!-- best deals -->
@@ -499,6 +430,5 @@
 	<script src="{% static 'js/isotope.min.js' %}"></script>
 	<script src="{% static 'js/images-loded.min.js' %}"></script>
     <script src="{% static 'js/custom.js' %}"></script>
-	<script src="{% static 'js/snow.js' %}"></script>
 </body>
 </html>

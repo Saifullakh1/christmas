@@ -1,6 +1,5 @@
 from django.contrib import admin
-from .models import Deal, Wish
+from .models import Deal
 
 
 admin.site.register(Deal)
-admin.site.register(Wish)
