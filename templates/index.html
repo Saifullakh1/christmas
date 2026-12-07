@@ -156,47 +156,22 @@
 			</div>
 			
 			<div class="row">
-				<div class="col-lg-6 col-sm-6">
+				{% for deal in deals %}
+				<div class="col-lg-6 col-sm-6 deal-card reveal-item">
 					<figure class="effect-service">
-						<img src="{% static 'images/d1.png' %}" alt="" />
+						<img src="{{ deal.image.url }}" alt="{{ deal.title }}" />
 						<figcaption>
-							<h2>Deal One</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
+							<h2>{{ deal.title }}</h2>
+							<p>{{ deal.description|default:"Новогоднее предложение от нашего магазина." }}</p>
+							<a href="#contact">View more</a>
 						</figcaption>
 					</figure>
 				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d2.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Two</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
+				{% empty %}
+				<div class="col-12 text-center">
+					<p>Карточки пока нет.</p>
 				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d3.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Three</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d4.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Four</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				
+				{% endfor %}
 			</div>
 			
 		</div>
@@ -215,60 +190,14 @@
 			</div>
 			<div class="row">
 				<ul class="popup-gallery clearfix">
-					<li>
-						<a href="{% static 'images/d1.png' %}">
-							<img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
+					{% for deal in deals %}
+					<li class="reveal-item">
+						<a href="{{ deal.image.url }}">
+							<img class="img-fluid" src="{{ deal.image.url }}" alt="{{ deal.title }}">
 							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
 						</a>
 					</li>
-					<li>
-						<a href="{% static 'images/d2.png' %}">
-							<img class="img-fluid" src="{% static 'images/d2.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d3.png' %}">
-							<img class="img-fluid" src="{% static 'images/d3.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d4.png' %}">
-							<img class="img-fluid" src="{% static 'images/d4.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d1.png' %}">
-							<img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d2.png' %}">
-							<img class="img-fluid" src="{% static 'images/d2.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d3.png' %}">
-							<img class="img-fluid" src="{% static 'images/d3.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d4.png' %}">
-							<img class="img-fluid" src="{% static 'images/d4.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
-					<li>
-						<a href="{% static 'images/d1.png' %}">
-							<img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-							<span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-						</a>
-					</li>
+					{% endfor %}
 				</ul>
 			</div>
 		</div>
@@ -459,5 +388,19 @@
 	<script src="{% static 'js/isotope.min.js' %}"></script>
 	<script src="{% static 'js/images-loded.min.js' %}"></script>
     <script src="{% static 'js/custom.js' %}"></script>
+	<script>
+		var items = document.querySelectorAll(".reveal-item");
+
+		items.forEach(function (item) {
+			var observer = new IntersectionObserver(function (entries) {
+				if (entries[0].isIntersecting) {
+					item.classList.add("show");
+					observer.unobserve(item);
+				}
+			});
+
+			observer.observe(item);
+		});
+	</script>
 </body>
 </html>
