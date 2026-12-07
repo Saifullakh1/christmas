@@ -1,2 +1,39 @@
 
-/** ADD YOUR AWESOME CODES HERE **/
+/* Christmas Slider */
+.christmas-slide {
+    background-image: url("../images/slider-01.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* Description under Christmas images */
+
+.deal-item {
+    margin-bottom: 30px;
+}
+
+.deal-item img {
+    width: 100%;
+    display: block;
+}
+
+.deal-text {
+    padding: 20px 15px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.deal-text h2 {
+    font-size: 22px;
+    color: #333333;
+    margin-bottom: 12px;
+}
+
+.deal-text p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #777777;
+    margin-bottom: 0;
+}

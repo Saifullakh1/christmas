@@ -1,9 +1,9 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en"><!-- Basic -->
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">   
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   
    
     <!-- Mobile Metas -->
     <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -71,19 +71,24 @@
 	</header>
 	<!-- End header -->
 	
-	<!-- Start Banner -->
-	<div class="ulockd-home-slider">
-		<div class="container-fluid">
-			<div class="row">
-				<div class="pogoSlider" id="js-main-slider">
-					<div class="pogoSlider-slide" style="background-image:url({% static 'images/slider-01.jpg' %});"></div>
-					<div class="pogoSlider-slide" style="background-image:url({% static 'images/slider-01.jpg' %});"></div>
-				</div><!-- .pogoSlider -->
-			</div>
-		</div>
-	</div>
-	<!-- End Banner -->
 	
+<!-- Start Banner -->
+<div class="ulockd-home-slider">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="pogoSlider" id="js-main-slider">
+
+                <div class="pogoSlider-slide christmas-slide"></div>
+
+                <div class="pogoSlider-slide christmas-slide"></div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Banner -->
+
+
 	<!-- wish -->
 	<div id="wish" class="about-box" style="padding-bottom: 0;">
 		<div class="about-a1">
@@ -144,64 +149,51 @@
 	</div>
 	<!-- wish us -->
 	
-	<!-- best deals -->
-	<div id="b-deals" class="services-box main-timeline-box">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-12">
-					<div class="title-box">
-						<h2>Best Deals</h2>
-					</div>
-				</div>
-			</div>
-			
-			<div class="row">
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d1.png' %}" alt="" />
-						<figcaption>
-							<h2>Christmas Decorations</h2>
-                            <p>Beautiful Christmas decorations create a magical holiday atmosphere.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d2.png' %}" alt="" />
-						<figcaption>
-							<h2>Christmas Gifts</h2>
-                            <p>Special gifts make Christmas more joyful and memorable.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d3.png' %}" alt="" />
-						<figcaption>
-							<h2>Christmas Sweets</h2>
-                            <p>Delicious sweets bring warmth and happiness to Christmas.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d4.png' %}" alt="" />
-						<figcaption>
-							<h2>Winter Magic</h2>
-                            <p>Enjoy the beautiful winter season and the magic of Christmas.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				
-			</div>
-			
-		</div>
-	</div>
-	<!-- best deals -->
+	
+<div class="row">
+
+    <div class="col-lg-6 col-sm-6">
+        <div class="deal-item">
+            <img src="{% static 'images/d1.png' %}" alt="Christmas Decorations">
+            <div class="deal-text">
+                <h2>Christmas Decorations</h2>
+                <p>Bring the magic of Christmas into your home with beautiful decorations, sparkling lights and festive ornaments. Create a warm and unforgettable holiday atmosphere for your family.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-sm-6">
+        <div class="deal-item">
+            <img src="{% static 'images/d2.png' %}" alt="Christmas Gifts">
+            <div class="deal-text">
+                <h2>Christmas Gifts</h2>
+                <p>Make your loved ones feel special with thoughtful Christmas gifts. Discover wonderful surprises that bring happiness, warmth and unforgettable memories during the holiday season.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-sm-6">
+        <div class="deal-item">
+            <img src="{% static 'images/d3.png' %}" alt="Christmas Sweets">
+            <div class="deal-text">
+                <h2>Christmas Sweets</h2>
+                <p>Enjoy the sweetest part of Christmas with delicious treats, festive cookies and delightful desserts. Share tasty moments and make your holiday celebrations even more special.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6 col-sm-6">
+        <div class="deal-item">
+            <img src="{% static 'images/d4.png' %}" alt="Winter Magic">
+            <div class="deal-text">
+                <h2>Winter Magic</h2>
+                <p>Experience the beauty of winter with snowy landscapes, cozy evenings and the magical spirit of Christmas. Enjoy every moment of this wonderful season.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
 
 	<!-- donate -->
 	<div id="donate" class="gallery-box" style="background: #f7f7f7;"> 
