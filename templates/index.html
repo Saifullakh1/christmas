@@ -156,21 +156,46 @@
 			</div>
 			
 			<div class="row">
-				{% for deal in deals %}
 				<div class="col-lg-6 col-sm-6">
 					<figure class="effect-service">
-						{% if deal.image %}
-						<img src="{{ deal.image.url }}" alt="" />
-						{% endif %}
+						<img src="{% static 'images/d1.png' %}" alt="" />
 						<figcaption>
-							<h2>{{ deal.title }}</h2>
+							<h2>Christmas Decorations</h2>
+                            <p>Beautiful Christmas decorations create a magical holiday atmosphere.</p>
+							<a href="#">View more</a>
 						</figcaption>
 					</figure>
-					{% if deal.text %}
-					<p class="deal-description">{{ deal.text|linebreaksbr }}</p>
-					{% endif %}
 				</div>
-				{% endfor %}
+				<div class="col-lg-6 col-sm-6">
+					<figure class="effect-service">
+						<img src="{% static 'images/d2.png' %}" alt="" />
+						<figcaption>
+							<h2>Christmas Gifts</h2>
+                            <p>Special gifts make Christmas more joyful and memorable.</p>
+							<a href="#">View more</a>
+						</figcaption>
+					</figure>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<figure class="effect-service">
+						<img src="{% static 'images/d3.png' %}" alt="" />
+						<figcaption>
+							<h2>Christmas Sweets</h2>
+                            <p>Delicious sweets bring warmth and happiness to Christmas.</p>
+							<a href="#">View more</a>
+						</figcaption>
+					</figure>
+				</div>
+				<div class="col-lg-6 col-sm-6">
+					<figure class="effect-service">
+						<img src="{% static 'images/d4.png' %}" alt="" />
+						<figcaption>
+							<h2>Winter Magic</h2>
+                            <p>Enjoy the beautiful winter season and the magic of Christmas.</p>
+							<a href="#">View more</a>
+						</figcaption>
+					</figure>
+				</div>
 				
 			</div>
 			
@@ -434,5 +459,10 @@
 	<script src="{% static 'js/isotope.min.js' %}"></script>
 	<script src="{% static 'js/images-loded.min.js' %}"></script>
     <script src="{% static 'js/custom.js' %}"></script>
+	<div class="deals-container">
+
+    
+
+</div>
 </body>
 </html>
