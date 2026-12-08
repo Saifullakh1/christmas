@@ -48,13 +48,16 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-lg-6 col-sm-6">
+        <div class="row align-items-start">
+            <div class="col-lg-6">
                 <figure class="effect-service">
-                    <img src="{{ deal.image.url }}"/>
+                    <img class="deal-detail-image" src="{{ deal.image.url }}" alt="{{ deal.title }}"/>
                 </figure>
             </div>
-            <h4>{{ deal.description }}</h4>
+            <div class="col-lg-6">
+                <h2>{{ deal.title }}</h3>
+                <p class="deal-detail-description" >{{ deal.description }}</p>
+            </div>
         </div>
     </div>
 </div>

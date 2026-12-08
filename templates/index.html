@@ -147,61 +147,17 @@
         </div>
         <div class="row">
             <ul class="popup-gallery clearfix">
-                <li>
-                    <a href="{% static 'images/d1.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d2.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d2.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d3.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d3.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d4.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d4.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d1.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d2.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d2.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d3.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d3.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d4.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d4.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d1.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-            </ul>
+    			{% for item in donate %}
+    				<li>
+        				<a href="{{ item.image.url }}">
+            				<img class="img-fluid" src="{{ item.image.url }}" alt="Donate image">
+            				<span class="overlay">
+                				<i class="fa fa-picture-o" aria-hidden="true"></i>
+            				</span>
+        				</a>
+    				</li>
+    			{% endfor %}
+			</ul>
         </div>
     </div>
 </div>

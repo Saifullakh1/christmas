@@ -1,2 +1,25 @@
 
 /** ADD YOUR AWESOME CODES HERE **/
+
+.deal-detail-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.deal-detail-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.deal-detail-description {
+    padding: 20px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.deal-detail-description {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
