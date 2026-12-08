@@ -1312,7 +1312,7 @@ select.form-control:not([size]):not([multiple]){
 
 .footer-box {
     background: #ccc;
-    padding: 20px 0;\
+    padding: 20px 0;
 }
 
 .footer-box .footer-company-name {
@@ -1457,7 +1457,35 @@ p {
 
 
 
+figure.effect-service h3 {
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: left;
+    width: calc(100% - 40px);
+    margin-left: 20px;
+    color: white;
+    margin-top: 50px;
+}
 
+figure.effect-service p {
+    display: block !important;
+    position: absolute;
+    top: 155px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: auto;
+    padding: 0;
+    border: none;
+    margin: 0;
+    float: none;
+    transform: none;
+    opacity: 1;
+    color: white;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+}
 
 
 

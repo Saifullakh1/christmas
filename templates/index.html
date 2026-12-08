@@ -156,49 +156,20 @@
 			</div>
 			
 			<div class="row">
+				{% for deal in deals %}
 				<div class="col-lg-6 col-sm-6">
 					<figure class="effect-service">
-						<img src="{% static 'images/d1.png' %}" alt="" />
+						<img src="{{ deal.image.url }}" alt="{{ deal.title }}" />
 						<figcaption>
-							<h2>Deal One</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
+    						<h2>{{ deal.title }}</h2>
+    						<h3>{{ deal.deal_name }}</h3>
+    						<p>{{ deal.description }}</p>
+    						<a href="#">View more</a>
 						</figcaption>
 					</figure>
 				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d2.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Two</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d3.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Three</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d4.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Four</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				
-			</div>
-			
+				{% endfor %}
+			</div>	
 		</div>
 	</div>
 	<!-- best deals -->
