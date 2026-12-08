@@ -27,7 +27,7 @@
     <!-- Responsive CSS -->
     <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}?v=2">
 
     <!--[if lt IE 9]>
     <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
@@ -46,7 +46,6 @@
             <div class="row">
                 <div class="col-lg-12">
                     <div class="title-box">
-                        <h2>Best Wishes</h2>
                     </div>
                 </div>
             </div>
@@ -147,60 +146,20 @@
         </div>
         <div class="row">
             <ul class="popup-gallery clearfix">
-                <li>
-                    <a href="{% static 'images/d1.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d2.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d2.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d3.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d3.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d4.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d4.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d1.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d2.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d2.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d3.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d3.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d4.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d4.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
-                <li>
-                    <a href="{% static 'images/d1.png' %}">
-                        <img class="img-fluid" src="{% static 'images/d1.png' %}" alt="single image">
-                        <span class="overlay"><i class="fa fa-picture-o" aria-hidden="true"></i></span>
-                    </a>
-                </li>
+                {% for donate in donates %}
+                    <li>
+                        <a href="{{ donate.image.url }}">
+                            <img class="img-fluid"
+                                src="{{ donate.image.url }}"
+                                alt="{{ donate.title }}">
+
+                            <span class="overlay">
+                                <i class="fa fa-picture-o"
+                            aria-hidden="true"></i>
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
             </ul>
         </div>
     </div>
@@ -221,36 +180,43 @@
             <div class="col-md-8 offset-md-2 col-10 offset-1 testimonial_slider">
                 <div id="client_slider" class="carousel slide" data-ride="carousel">
                     <ol class="carousel-indicators">
-                        <li data-target="#client_slider" data-slide-to="0" class="active"></li>
-                        <li data-target="#client_slider" data-slide-to="1"></li>
+                        {% for testimonial in testimonials %}
+
+                            <li data-target="#client_slider"
+                                data-slide-to="{{ forloop.counter0 }}"
+                                class="{% if forloop.first %}active{% endif %}">
+                            </li>
+
+                        {% endfor %}
                     </ol>
                     <div class="carousel-inner">
-                        <div class="carousel-item text-center active">
-                            <div class="testimonial_img">
-                                <img width="150" height="150" class="d-block rounded-circle"
-                                     src="http://nicesnippets.com/demo/profile-1.jpg" alt="First slide">
+
+                        {% for testimonial in testimonials %}
+
+                            <div class="carousel-item text-center {% if forloop.first %}active{% endif %}">
+
+                                <div class="testimonial_img">
+                                    <img width="150" height="150"
+                                        class="d-block rounded-circle"
+                                        src="{{ testimonial.image.url }}"
+                                        alt="{{ testimonial.title }}">
+                                </div>
+
+                                <h5 class="mt-4 mb-0">
+                                    <strong class="text-uppercase"
+                                            style="color: #e91327; padding-bottom: 0;">
+                                        {{ testimonial.title }}
+                                    </strong>
+                                </h5>
+
+                                <p class="m-0 pt-3">
+                                    {{ testimonial.description }}
+                                </p>
+
                             </div>
-                            <h5 class="mt-4 mb-0"><strong class="text-uppercase"
-                                                          style="color: #e91327;padding-bottom: 0;">Harry Mike</strong>
-                            </h5>
-                            <p class="m-0 pt-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam eu sem
-                                tempor, varius quam at, luctus dui. Mauris magna metus, dapibus nec turpis vel, semper
-                                malesuada ante. Idac bibendum scelerisque non non purus. Suspendisse varius nibh non
-                                aliquet.</p>
-                        </div>
-                        <div class="carousel-item text-center">
-                            <div class="testimonial_img">
-                                <img width="150" height="150" class="d-block rounded-circle"
-                                     src="http://nicesnippets.com/demo/profile-3.jpg" alt="First slide">
-                            </div>
-                            <h5 class="mt-4 mb-0"><strong class="text-uppercase"
-                                                          style="color: #e91327;padding-bottom: 0;">Jonh Max</strong>
-                            </h5>
-                            <p class="m-0 pt-3">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam eu sem
-                                tempor, varius quam at, luctus dui. Mauris magna metus, dapibus nec turpis vel, semper
-                                malesuada ante. Idac bibendum scelerisque non non purus. Suspendisse varius nibh non
-                                aliquet.</p>
-                        </div>
+
+                        {% endfor %}
+
                     </div>
                 </div>
             </div>

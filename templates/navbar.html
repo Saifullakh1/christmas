@@ -39,9 +39,22 @@
     <div class="container-fluid">
         <div class="row">
             <div class="pogoSlider" id="js-main-slider">
-                <div class="pogoSlider-slide" style="background-image:url({% static 'images/slider-01.jpg' %});"></div>
-                <div class="pogoSlider-slide" style="background-image:url({% static 'images/slider-01.jpg' %});"></div>
-            </div><!-- .pogoSlider -->
+
+                {% for slide in slides %}
+
+                    <div class="pogoSlider-slide"
+                            style="background-image: url('{{ slide.image.url }}');">
+
+                        <div class="slide-content">
+                            <h2>{{ slide.title }}</h2>
+                            <p>{{ slide.description }}</p>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
         </div>
     </div>
 </div>

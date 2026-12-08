@@ -1,2 +1,73 @@
+.pogoSlider-slide {
+    background-size: cover;
+    background-position: center;
+}
 
-/** ADD YOUR AWESOME CODES HERE **/
+
+
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    z-index: 2;
+}
+
+.slide-content h2 {
+    font-size: clamp(32px, 6vw, 72px);
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 24px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.slide-content h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    background: #e91327;
+    margin: 20px auto;
+    border-radius: 4px;
+}
+
+.slide-content p {
+    font-size: clamp(16px, 2vw, 22px);
+    line-height: 1.6;
+    color: #f2f2f2;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.pogoSlider-slide--current .slide-content {
+    animation: slideTextAppear 1s ease both;
+}
+
+
+@keyframes slideTextAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -35%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.slide-content h2 {
+    color: red ;
+    font-size: 80px ;
+}
+
+.testimonial_img img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    margin: 0 auto;
+    border: 4px solid #e91327;
+}
