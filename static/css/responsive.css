@@ -20,12 +20,6 @@
 		margin-bottom: 30px;
 		margin-top: 30px;
 	}
-	.gallery-box ul li{
-		width: 33.33%;
-	}
-	.top-header{
-		position: relative;
-	}
 	.lbox-details{
 		display: block;
 		position: relative;
@@ -101,12 +95,6 @@
 	}
 	.main-timeline-box .timeline-element{
 		padding: 0px 15px;
-	}
-	.gallery-box ul li {
-		width: 48%;
-	}
-	.top-header{
-		position: relative;
 	}
 	.lbox-details{
 		position: relative;

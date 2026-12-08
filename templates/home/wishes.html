@@ -1,0 +1,24 @@
+<section id="wish" class="gallery-box" aria-labelledby="wishes-title">
+    <div id="testi" class="container">
+        <div class="title-box">
+            <h2 id="wishes-title">Wishes</h2>
+        </div>
+        {% if wishes %}
+            <div id="wishes-carousel" class="carousel slide wishes-carousel" data-ride="carousel" data-interval="false">
+                <div class="carousel-inner">
+                    {% for wish in wishes %}
+                        <div class="carousel-item{% if forloop.first %} active{% endif %}">
+                            <blockquote class="wish-content text-center">
+                                {% if wish.author %}<p class="wish-author">{{ wish.author }}</p>{% endif %}
+                                <p class="wish-text">{{ wish.text }}</p>
+                            </blockquote>
+                        </div>
+                    {% endfor %}
+                </div>
+                {% include "home/carousel-indicators.html" with items=wishes carousel_id="wishes-carousel" label="Show wish" only %}
+            </div>
+        {% else %}
+            <p class="content-empty">No wishes yet.</p>
+        {% endif %}
+    </div>
+</section>

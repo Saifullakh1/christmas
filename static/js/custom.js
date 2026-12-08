@@ -59,7 +59,7 @@
 	
 	$(document).ready(function() {
 		$('.popup-gallery').magnificPopup({
-			delegate: 'a',
+			delegate: '.donation-photo-link',
 			type: 'image',
 			tLoading: 'Loading image #%curr%...',
 			mainClass: 'mfp-img-mobile',
@@ -69,10 +69,7 @@
 				preload: [0,1] // Will preload 0 - before current, and 1 after the current image
 			},
 			image: {
-				tError: '<a href="%url%">The image #%curr%</a> could not be loaded.',
-				titleSrc: function(item) {
-					return item.el.attr('title') + '<small>by Marsel Van Oosten</small>';
-				}
+				tError: '<a href="%url%">The image #%curr%</a> could not be loaded.'
 			}
 		});
 	});
@@ -106,7 +103,7 @@
     ................................................. */
 	
 	$('a[href*="#"]:not([href="#"])').on('click', function() {
-		if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'') || location.hostname == this.hostname) {
+		if (location.pathname === this.pathname && location.origin === this.origin) {
 		  var target = $(this.hash);
 			  target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
 			  if (target.length) {

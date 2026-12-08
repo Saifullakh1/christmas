@@ -1,0 +1,19 @@
+<section id="main-banner" aria-label="Main banner">
+    {% if hero_slides %}
+        <div id="hero-carousel" class="carousel slide" data-ride="carousel"
+             data-interval="{% if hero_slides|length > 1 %}5000{% else %}false{% endif %}">
+            <div class="carousel-inner">
+                {% for slide in hero_slides %}
+                    <div class="carousel-item{% if forloop.first %} active{% endif %}">
+                        <img class="hero-image" src="{{ slide.image.url }}" alt="Banner photo {{ forloop.counter }}"{% if not forloop.first %} loading="lazy"{% endif %}>
+                    </div>
+                {% endfor %}
+            </div>
+            {% include "home/carousel-indicators.html" with items=hero_slides carousel_id="hero-carousel" label="Show banner" only %}
+        </div>
+    {% else %}
+        <div class="container hero-photo-slot">
+            {% include "home/photo-card.html" %}
+        </div>
+    {% endif %}
+</section>

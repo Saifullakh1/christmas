@@ -1,2 +1,135 @@
 
-/** ADD YOUR AWESOME CODES HERE **/
+#main-banner,
+.donation-section {
+    background: #f7f7f7;
+    scroll-margin-top: 8rem;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    height: clamp(14rem, 42vw, 42rem);
+    object-fit: contain;
+}
+
+.hero-photo-slot {
+    padding-block: 1rem;
+}
+
+.hero-photo-slot .photo-card {
+    min-height: clamp(15rem, 36vw, 30rem);
+}
+
+.photo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    height: 100%;
+    min-height: 12rem;
+    padding: 1rem;
+    border: 2px dashed #c5c5c5;
+    background: #fff;
+    text-align: center;
+}
+
+.photo-card-icon {
+    color: #b21120;
+    font-size: 1.75rem;
+}
+
+.photo-card p {
+    margin: 0;
+}
+
+.content-empty {
+    margin: 0 auto;
+    padding: 1rem;
+    text-align: center;
+}
+
+.content-indicators {
+    position: static;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: .75rem 0;
+}
+
+.content-indicators button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.content-indicators button::before {
+    content: "";
+    width: 1rem;
+    height: .55rem;
+    background: #808080;
+    border-radius: 1rem;
+}
+
+.content-indicators button.active::before {
+    width: 1.5rem;
+    background: #e91327;
+}
+
+.donation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+}
+
+.donation-grid li {
+    min-width: 0;
+}
+
+.donation-photo-link {
+    height: 100%;
+    min-height: 12rem;
+    aspect-ratio: 5 / 3;
+}
+
+.donation-photo-link img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wishes-carousel {
+    max-width: 46rem;
+    margin: 0 auto;
+}
+
+.wish-content {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.wish-author {
+    color: #c41425;
+    font-weight: 700;
+}
+
+.wish-text {
+    white-space: pre-wrap;
+}
+
+@media (max-width: 767px) {
+    .donation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .donation-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

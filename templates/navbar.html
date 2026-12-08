@@ -1,4 +1,5 @@
 {% load static %}
+{% if detail_page %}{% url 'index' as home_path %}{% endif %}
 <!-- LOADER -->
 <div id="preloader">
     <div class="loader">
@@ -12,7 +13,7 @@
 <header class="top-header">
     <nav class="navbar header-nav navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="index.html"><img src="{% static 'images/logo.png' %}" alt="image"></a>
+            <a class="navbar-brand" href="{% url 'index' %}"><img src="{% static 'images/logo.png' %}" alt="Christmas"></a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-wd"
                     aria-controls="navbar-wd" aria-expanded="false" aria-label="Toggle navigation">
                 <span></span>
@@ -21,11 +22,10 @@
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbar-wd">
                 <ul class="navbar-nav">
-                    <li><a class="nav-link active" href="#home">Home</a></li>
-                    <li><a class="nav-link" href="#wish">Wish</a></li>
+                    <li><a class="nav-link active" href="{{ home_path }}#home">Home</a></li>
                     <li><a class="nav-link" href="#b-deals">Best deals</a></li>
-                    <li><a class="nav-link" href="#donate">Donate</a></li>
-                    <li><a class="nav-link" href="#testi">Testimonial</a></li>
+                    <li><a class="nav-link" href="{{ home_path }}#donate">Donate</a></li>
+                    <li><a class="nav-link" href="{{ home_path }}#wish">Wishes</a></li>
                     <li><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
@@ -33,16 +33,3 @@
     </nav>
 </header>
 <!-- End header -->
-
-<!-- Start Banner -->
-<div class="ulockd-home-slider">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="pogoSlider" id="js-main-slider">
-                <div class="pogoSlider-slide" style="background-image:url({% static 'images/slider-01.jpg' %});"></div>
-                <div class="pogoSlider-slide" style="background-image:url({% static 'images/slider-01.jpg' %});"></div>
-            </div><!-- .pogoSlider -->
-        </div>
-    </div>
-</div>
-<!-- End Banner -->

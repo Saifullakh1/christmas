@@ -1,0 +1,9 @@
+{% if items|length > 1 %}
+    <div class="carousel-indicators content-indicators">
+        {% for item in items %}
+            <button type="button" class="{% if forloop.first %}active{% endif %}"
+                    data-target="#{{ carousel_id }}" data-slide-to="{{ forloop.counter0 }}"
+                    aria-label="{{ label }} {{ forloop.counter }}"></button>
+        {% endfor %}
+    </div>
+{% endif %}
