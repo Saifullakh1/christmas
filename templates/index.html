@@ -150,58 +150,38 @@
 			<div class="row">
 				<div class="col-lg-12">
 					<div class="title-box">
-						<h2>Best Deals</h2>
+						<h2>{{ deals_section.title|default:"Best Deals" }}</h2>
+						{% if deals_section.description %}
+							<p>{{ deals_section.description }}</p>
+						{% endif %}
 					</div>
 				</div>
 			</div>
 			
 			<div class="row">
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d1.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal One</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d2.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Two</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d3.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Three</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				<div class="col-lg-6 col-sm-6">
-					<figure class="effect-service">
-						<img src="{% static 'images/d4.png' %}" alt="" />
-						<figcaption>
-							<h2>Deal Four</h2>
-							<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
-							<a href="#">View more</a>
-						</figcaption>
-					</figure>
-				</div>
-				
+				{% for deal in deals %}
+					<div class="col-lg-6 col-sm-6">
+						<figure class="effect-service">
+							{% if deal.image %}
+								<img src="{{ deal.image.url }}" alt="{{ deal.title }}" />
+							{% else %}
+								<img src="{% static 'images/d1.png' %}" alt="{{ deal.title }}" />
+							{% endif %}
+							<figcaption>
+								<h2>{{ deal.title }}</h2>
+								<p>{{ deal.description }}</p>
+								<a href="#">View more</a>
+							</figcaption>
+						</figure>
+					</div>
+				{% empty %}
+					<div class="col-lg-12">
+						<p>Предложений пока нет. Добавьте их в админ-панели.</p>
+					</div>
+				{% endfor %}
 			</div>
-			
 		</div>
 	</div>
-	<!-- best deals -->
 
 	<!-- donate -->
 	<div id="donate" class="gallery-box" style="background: #f7f7f7;"> 
