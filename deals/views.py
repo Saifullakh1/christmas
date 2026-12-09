@@ -1,11 +1,19 @@
 from django.shortcuts import render
-from .models import Deal
+from .models import Deal, Donate, Slides, Testimonial
 
 
 def index(request):
     deals = Deal.objects.all()
-    return render(request, 'index.html',
-                  context={'deals': deals})
+    donates = Donate.objects.all()
+    slides = Slides.objects.all()
+    testimonials = Testimonial.objects.all()
+    return render(request, 'index.html', context={
+        'deals': deals,
+        'donates': donates,
+        'slides': slides,
+        'testimonials': testimonials
+        
+    })
 
 
 def detail(request, id):
