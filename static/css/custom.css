@@ -1,39 +1,305 @@
 
-/* Christmas Slider */
-.christmas-slide {
-    background-image: url("../images/slider-01.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
+/* ==================================
+   CHRISTMAS MAIN HERO
+================================== */
 
-
-/* Description under Christmas images */
-
-.deal-item {
-    margin-bottom: 30px;
-}
-
-.deal-item img {
+.christmas-hero {
     width: 100%;
-    display: block;
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    background: #b00016;
 }
 
-.deal-text {
-    padding: 20px 15px;
-    text-align: center;
+.christmas-slide {
+    position: relative;
+    width: 100%;
+    height: 650px;
+}
+
+.christmas-hero-image {
+    display: block;
+    width: 100%;
+    height: 650px;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* Text over the image */
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 2;
+    max-width: 500px;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.hero-content p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Snow effect */
+
+.hero-snow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Bottom decoration */
+
+.hero-bottom {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 3;
+}
+
+
+/* ==================================
+   DONATE SECTION
+================================== */
+
+.christmas-donate {
+    width: 100%;
+    padding: 60px 0;
     background: #ffffff;
 }
 
-.deal-text h2 {
-    font-size: 22px;
-    color: #333333;
-    margin-bottom: 12px;
+.donate-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 950px;
+    margin: 0 auto;
+    align-items: start;
 }
 
-.deal-text p {
-    font-size: 15px;
+.donate-item {
+    width: 100%;
+    height: 210px;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #f5f5f5;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+}
+
+.donate-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    transition: transform 0.4s ease;
+}
+
+.donate-item:hover img {
+    transform: scale(1.06);
+}
+
+
+/* ==================================
+   TESTIMONIAL IMAGE
+================================== */
+
+.testimonial_img img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* ==================================
+   MOBILE VERSION
+================================== */
+
+@media (max-width: 768px) {
+
+    .christmas-hero,
+    .christmas-slide,
+    .christmas-hero-image {
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .hero-content {
+        left: 5%;
+        right: 5%;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    .donate-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        padding: 0 15px;
+    }
+
+    .donate-item {
+        height: 170px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .christmas-hero,
+    .christmas-slide,
+    .christmas-hero-image {
+        height: 300px;
+        min-height: 300px;
+    }
+
+    .donate-gallery {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+    }
+
+    .donate-item {
+        height: 200px;
+    }
+}
+
+
+
+
+/* =====================================
+   FINAL CHRISTMAS DESIGN FIX
+===================================== */
+
+/* DONATE SECTION */
+
+.christmas-donate {
+    width: 100% !important;
+    padding: 50px 0 !important;
+    background: #ffffff !important;
+}
+
+.christmas-donate .donate-gallery {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 25px !important;
+    width: 100% !important;
+    max-width: 950px !important;
+    margin: 0 auto !important;
+    align-items: stretch !important;
+}
+
+.christmas-donate .donate-item {
+    width: 100% !important;
+    height: 210px !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10) !important;
+}
+
+.christmas-donate .donate-item img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    border-radius: 16px !important;
+    transition: transform 0.4s ease !important;
+}
+
+.christmas-donate .donate-item:hover img {
+    transform: scale(1.05) !important;
+}
+
+
+/* TESTIMONIAL SECTION */
+
+#testi .testimonial_img img {
+    display: block !important;
+    width: 110px !important;
+    height: 110px !important;
+    max-width: 110px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    margin: 0 auto !important;
+}
+
+
+/* MOBILE VERSION */
+
+@media (max-width: 768px) {
+    .christmas-donate .donate-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 15px !important;
+        padding: 0 15px !important;
+    }
+
+    .christmas-donate .donate-item {
+        height: 170px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-donate .donate-gallery {
+        grid-template-columns: 1fr !important;
+        max-width: 320px !important;
+    }
+
+    .christmas-donate .donate-item {
+        height: 200px !important;
+    }
+}
+
+
+
+/* DONATE DESCRIPTIONS */
+
+.christmas-donate .donate-item {
+    height: auto !important;
+    text-align: center;
+    background: #fff;
+    padding-bottom: 20px;
+}
+
+.christmas-donate .donate-item img {
+    width: 100%;
+    height: 210px !important;
+    object-fit: cover;
+}
+
+.donate-info {
+    padding: 18px 12px 0;
+}
+
+.donate-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #b00016;
+    margin-bottom: 10px;
+}
+
+.donate-info p {
+    font-size: 14px;
     line-height: 1.7;
-    color: #777777;
-    margin-bottom: 0;
+    color: #666;
+    margin: 0;
 }
