@@ -12,7 +12,8 @@
 
             <div class="col-lg-7 col-sm-7 col-xs-12">
                 <div class="contact-block">
-                    <form id="contactForm">
+                    <form id="contactForm" method="post" enctype="multipart/form-data" action="{% url 'testimonial_add' %}" data-home="{% url 'index' %}">
+                        {% csrf_token %}
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -23,21 +24,33 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" placeholder="Your Email" id="email" class="form-control"
-                                           name="name" required data-error="Please enter your email">
+                                    <input type="email" placeholder="Your Email" id="email" class="form-control"
+                                           name="email" required data-error="Please enter your email">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <input type="text" placeholder="Your number" id="number" class="form-control"
-                                           name="number" required data-error="Please enter your number">
+                                    <input type="tel" placeholder="Your phone number, e.g. +996 555 123 456" id="number" class="form-control"
+                                           name="number" inputmode="tel" autocomplete="off" maxlength="20"
+                                           pattern="\+?[0-9\s\-\(\)]{7,20}"
+                                           required data-error="Please enter your phone number (digits only)">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
                             <div class="col-md-12">
+                                <div class="form-group photo-upload">
+                                    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/gif,image/webp">
+                                    <label for="photo" class="photo-upload-label">
+                                        <span class="photo-upload-preview"><i class="fa fa-camera" aria-hidden="true"></i></span>
+                                        <span class="photo-upload-text">Your Photo (optional)</span>
+                                        <span class="photo-upload-btn">Choose</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
                                 <div class="form-group">
-                                    <textarea class="form-control" id="message" placeholder="Your Message" rows="8"
+                                    <textarea class="form-control" id="message" name="message" placeholder="Your Message" rows="8"
                                               data-error="Write your message" required></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
