@@ -13,12 +13,8 @@ class Deal(models.Model):
         verbose_name_plural = 'Сделки'
         
 class Slides(models.Model):
-    title = models.CharField(max_length=255, verbose_name="Название")
     image = models.FileField(upload_to="deals", verbose_name="Фото")
-    description = models.TextField(blank=True, verbose_name="Описание")
     
-    def __str__(self):
-        return self.title
     class Meta:
         verbose_name = 'Слайд'
         verbose_name_plural = 'Слайды'
