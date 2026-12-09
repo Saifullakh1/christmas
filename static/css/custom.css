@@ -122,6 +122,102 @@ figure.effect-service.deal-card:hover figcaption p.deal-desc {
     border: 4px solid #e91327;
 }
 
+/* ---------- Форма Contact us ---------- */
+
+/* белый текст в полях (Bootstrap по умолчанию делает его тёмным) */
+.contact-block .form-group .form-control,
+.contact-block .form-group .form-control:focus {
+    color: #fff;
+    background: #333;
+}
+
+/* автозаполнение в Chrome не должно перекрашивать поле в белое */
+.contact-block .form-control:-webkit-autofill,
+.contact-block .form-control:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #333 inset;
+    caret-color: #fff;
+}
+
+/* загрузка фото */
+.photo-upload input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.photo-upload-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 64px;
+    margin: 0;
+    padding: 8px 8px 8px 12px;
+    background: #333;
+    color: #fff;
+    cursor: pointer;
+}
+
+.photo-upload-preview {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #e91327;
+    background: #444 center / cover no-repeat;
+    color: #e91327;
+    font-size: 20px;
+    line-height: 44px;
+    text-align: center;
+}
+
+.photo-upload-preview.has-photo i {
+    display: none;
+}
+
+.photo-upload-text {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 200;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.photo-upload-btn {
+    padding: 8px 18px;
+    background: #e91327;
+    color: #fff;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.photo-upload-label:hover .photo-upload-btn {
+    background: #111;
+}
+
+.photo-upload input[type="file"]:focus + .photo-upload-label {
+    outline: 2px solid #e91327;
+}
+
+/* аватар-заглушка, если у отзыва нет фото */
+.testi-avatar {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 4px solid #e91327;
+    background: #fbe3e5;
+    color: #e91327;
+    font-size: 64px;
+    font-weight: 700;
+    line-height: 142px;
+    text-align: center;
+}
+
 /* стрелки слайдера отзывов */
 #client_slider .testi-arrow {
     top: 50px;
