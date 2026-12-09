@@ -120,11 +120,14 @@
             {% for deal in deals %}
             <div class="col-lg-6 col-sm-6">
                 <a href="{% url 'detail' deal.id %}">
-                    <figure class="effect-service">
+                    <figure class="effect-service deal-card">
 
                         <img src="{{ deal.image.url }}" alt="{{ deal.title }}"/>
                         <figcaption>
                             <h2> {{ deal.title }}</h2>
+                            {% if deal.description %}
+                            <p class="deal-desc">{{ deal.description|truncatechars:220|linebreaksbr }}</p>
+                            {% endif %}
                         </figcaption>
                     </figure>
                 </a>
