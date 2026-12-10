@@ -1,3 +1,4 @@
+
 <!-- contact -->
 <div id="contact" class="contact-box" style="background: #f7f7f7;">
     <div class="container">
@@ -8,55 +9,87 @@
                 </div>
             </div>
         </div>
-        <div class="row">
 
+        <div class="row">
             <div class="col-lg-7 col-sm-7 col-xs-12">
                 <div class="contact-block">
-                    <form id="contactForm" method="post" enctype="multipart/form-data" action="{% url 'testimonial_add' %}" data-home="{% url 'index' %}">
+                    <form id="contactForm" method="post"
+                          enctype="multipart/form-data"
+                          action="{% url 'testimonial_add' %}"
+                          data-home="{% url 'index' %}">
+
                         {% csrf_token %}
+
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="text" class="form-control" id="name" name="name"
-                                           placeholder="Your Name" required data-error="Please enter your name">
+                                    <input type="text" class="form-control"
+                                           id="name" name="name"
+                                           placeholder="Your Name"
+                                           required
+                                           data-error="Please enter your name">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
+
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <input type="email" placeholder="Your Email" id="email" class="form-control"
-                                           name="email" required data-error="Please enter your email">
+                                    <input type="email" placeholder="Your Email"
+                                           id="email" class="form-control"
+                                           name="email" required
+                                           data-error="Please enter your email">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
+
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <input type="tel" placeholder="Your phone number, e.g. +996 555 123 456" id="number" class="form-control"
-                                           name="number" inputmode="tel" autocomplete="off" maxlength="20"
+                                    <input type="tel"
+                                           placeholder="Your phone number, e.g. +996 555 123 456"
+                                           id="number" class="form-control"
+                                           name="number" inputmode="tel"
+                                           autocomplete="off" maxlength="20"
                                            pattern="\+?[0-9\s\-\(\)]{7,20}"
-                                           required data-error="Please enter your phone number (digits only)">
+                                           required
+                                           data-error="Please enter your phone number (digits only)">
                                     <div class="help-block with-errors"></div>
                                 </div>
                             </div>
+
                             <div class="col-md-12">
                                 <div class="form-group photo-upload">
-                                    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/gif,image/webp">
+                                    <input type="file" id="photo" name="photo"
+                                           accept="image/jpeg,image/png,image/gif,image/webp">
+
                                     <label for="photo" class="photo-upload-label">
-                                        <span class="photo-upload-preview"><i class="fa fa-camera" aria-hidden="true"></i></span>
+                                        <span class="photo-upload-preview">
+                                            <i class="fa fa-camera" aria-hidden="true"></i>
+                                        </span>
                                         <span class="photo-upload-text">Your Photo (optional)</span>
                                         <span class="photo-upload-btn">Choose</span>
                                     </label>
                                 </div>
                             </div>
+
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <textarea class="form-control" id="message" name="message" placeholder="Your Message" rows="8"
-                                              data-error="Write your message" required></textarea>
+                                    <textarea class="form-control"
+                                              id="message" name="message"
+                                              placeholder="Your Message"
+                                              rows="8"
+                                              data-error="Write your message"
+                                              required></textarea>
                                     <div class="help-block with-errors"></div>
                                 </div>
+
                                 <div class="submit-button text-center">
-                                    <button class="btn btn-common" id="submit" type="submit">Send Message</button>
-                                    <div id="msgSubmit" class="h3 text-center hidden"></div>
+                                    <button class="btn btn-common"
+                                            id="submit" type="submit">
+                                        Send Message
+                                    </button>
+
+                                    <div id="msgSubmit"
+                                         class="h3 text-center hidden"></div>
                                     <div class="clearfix"></div>
                                 </div>
                             </div>
@@ -65,9 +98,9 @@
                 </div>
             </div>
 
-
             <div class="col-lg-5 col-sm-5 col-xs-12">
                 <div class="left-contact">
+
                     <div class="media cont-line">
                         <div class="media-left icon-b">
                             <i class="fa fa-location-arrow" aria-hidden="true"></i>
@@ -77,6 +110,7 @@
                             <p>Fleming 196 Woodside Circle Mobile, FL 36602</p>
                         </div>
                     </div>
+
                     <div class="media cont-line">
                         <div class="media-left icon-b">
                             <i class="fa fa-envelope" aria-hidden="true"></i>
@@ -87,6 +121,7 @@
                             <a href="#">demoinfo@gmail.com</a>
                         </div>
                     </div>
+
                     <div class="media cont-line">
                         <div class="media-left icon-b">
                             <i class="fa fa-volume-control-phone" aria-hidden="true"></i>
@@ -97,14 +132,15 @@
                             <a href="#">12345 67890</a>
                         </div>
                     </div>
+
                 </div>
             </div>
-
-
         </div>
     </div>
 </div>
 <!-- end contact -->
+
+
 <!-- Start Subscribe -->
 <div class="subscribe-box">
     <div class="container">
@@ -112,17 +148,26 @@
             <div class="col-lg-12">
                 <div class="subscribe-inner text-center clearfix">
                     <h2>Subscribe</h2>
-                    <form action="#" method="post">
+
+                    <form action="{% url 'subscribe' %}" method="post">
+                        {% csrf_token %}
+
                         <div class="form-group">
-                            <input class="form-control-1" id="email-1" name="email" placeholder="Email Address"
-                                   required="" type="text">
+                            <input class="form-control-1"
+                                   id="email-1"
+                                   name="email"
+                                   placeholder="Email Address"
+                                   required
+                                   type="email">
                         </div>
+
                         <div class="form-group">
                             <button type="submit" class="hvr-radial-out">
                                 Subscribe
                             </button>
                         </div>
                     </form>
+
                 </div>
             </div>
         </div>
@@ -130,15 +175,21 @@
 </div>
 <!-- End Subscribe -->
 
+
 <!-- Start Footer -->
 <footer class="footer-box">
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <p class="footer-company-name">All Rights Reserved. &copy; 2018 <a href="#">Evento Christmas</a> Design
-                    By : <a href="https://html.design/">html design</a></p>
+                <p class="footer-company-name">
+                    All Rights Reserved. &copy; 2018
+                    <a href="#">Evento Christmas</a> Design By :
+                    <a href="https://html.design/">html design</a>
+                </p>
             </div>
         </div>
     </div>
 </footer>
 <!-- End Footer -->
+
+{% comment %} yrbo okww vpac jbri {% endcomment %}
