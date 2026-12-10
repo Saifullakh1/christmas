@@ -277,51 +277,76 @@
                 <div class="col-lg-7 col-sm-7 col-xs-12">
                     <div class="contact-block">
 
-                        <form id="contactForm">
-                            <div class="row">
+                        <form id="djangoContactForm" method="POST" action="">
+    {% csrf_token %}
 
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <input type="text" class="form-control" id="name"
-                                               name="name" placeholder="Your Name" required>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
+    {% if contact_success %}
+        <div class="alert alert-success">
+            Thank you! Your message has been sent successfully.
+        </div>
+    {% endif %}
 
-                                <div class="col-md-6">
-                                    <div class="form-group">
-                                        <input type="text" placeholder="Your Email" id="email"
-                                               class="form-control" name="email" required>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
+    <div class="row">
 
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <input type="text" placeholder="Your number" id="number"
-                                               class="form-control" name="number" required>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
-                                </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+            </div>
+        </div>
 
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <textarea class="form-control" id="message"
-                                                  placeholder="Your Message" rows="8" required></textarea>
-                                        <div class="help-block with-errors"></div>
-                                    </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <input
+                    type="email"
+                    class="form-control"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                >
+            </div>
+        </div>
 
-                                    <div class="submit-button text-center">
-                                        <button class="btn btn-common" id="submit" type="submit">
-                                            Send Message
-                                        </button>
-                                        <div id="msgSubmit" class="h3 text-center hidden"></div>
-                                        <div class="clearfix"></div>
-                                    </div>
-                                </div>
+        <div class="col-md-12">
+            <div class="form-group">
+                <input
+                    type="tel"
+                    class="form-control"
+                    name="number"
+                    placeholder="Your Number"
+                    required
+                >
+            </div>
+        </div>
 
-                            </div>
-                        </form>
+        <div class="col-md-12">
+            <div class="form-group">
+                <textarea
+                    class="form-control"
+                    name="message"
+                    placeholder="Your Message"
+                    rows="8"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="submit-button text-center">
+                <button
+                    class="btn btn-common"
+                    type="submit"
+                >
+                    Send Message
+                </button>
+            </div>
+        </div>
+
+    </div>
+</form>
 
                     </div>
                 </div>
