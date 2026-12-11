@@ -1,13 +1,11 @@
 import os
 import re
-from django.conf import settings
-from django.core.mail import send_mail
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
-from .models import Deal, Donate, Slides, Testimonial
+from .models import Deal, Donate, Slides, Subscriber, Testimonial
 
 
 def index(request):
@@ -101,30 +99,11 @@ def subscribe(request):
     except ValidationError:
         return JsonResponse({
             'status': 'error',
-            'message': 'Please email address.'
+            'message': 'Please enter a valid email address.'
         }, status=400)
 
-    try:
-        send_mail(
-            subject='Merry Christmas! 🎄',
-            message=(
-                'Happy New Year! \n\n'
-                'I wish you good mark!'
-            ),
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[email],
-            fail_silently=False,
-        )
-
-    except Exception as e:
-        print("EMAIL ERROR:", repr(e))
-
-        return JsonResponse({
-            'status': 'error',
-            'message': 'error'
-        }, status=500)
-
+    Subscriber.objects.get_or_create(email=email)
     return JsonResponse({
         'status': 'success',
-        'message': ' sent successfully!'
+        'message': 'You are subscribed successfully!'
     })
