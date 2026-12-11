@@ -1,3 +1,4 @@
+from datetime import datetime
 import os
 import re
 from django.core.exceptions import ValidationError
@@ -13,12 +14,24 @@ def index(request):
     donates = Donate.objects.all()
     slides = Slides.objects.all()
     testimonials = Testimonial.objects.all()
+
+    now = datetime.now()
+    next_year = now.year + 1
+    new_year = datetime(next_year, 1, 1)
+    time_left = new_year - now
+    days_left = time_left.days
+    hours_left = time_left.seconds // 3600
+    minutes_left = (time_left.seconds % 3600) // 60
+
     return render(request, 'index.html', context={
         'deals': deals,
         'donates': donates,
         'slides': slides,
-        'testimonials': testimonials
-
+        'testimonials': testimonials,
+        'next_year': next_year,
+        'days_left': days_left,
+        'hours_left': hours_left,
+        'minutes_left': minutes_left,
     })
 
 
