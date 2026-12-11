@@ -193,3 +193,268 @@ figure.effect-service.deal-card:hover figcaption p.deal-desc {
 #client_slider .carousel-control-next {
     right: 0;
 }
+
+.header-nav .navbar-brand img {
+    width: clamp(146px, 49vw, 220px);
+    height: auto;
+}
+
+.header-nav .navbar-toggler {
+    min-height: 44px;
+    margin: 4px 0 4px 10px;
+}
+
+.notification-link {
+    position: relative;
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: #fff0f1;
+    color: #b61324;
+    font-size: 19px;
+}
+
+.notification-link:hover,
+.notification-link[aria-current="page"] {
+    background: #c21728;
+    color: #fff;
+}
+
+.notification-count {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+    min-width: 20px;
+    padding: 0 3px;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    background: #c21728;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+.top-header .navbar .navbar-collapse ul li .nav-logout {
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 0 15px;
+    background: transparent;
+    color: #1f1f1f;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.top-header .navbar .navbar-collapse ul li .nav-logout:hover {
+    background: #e91327;
+    color: #fff;
+}
+
+.top-header .navbar :is(a, button):focus-visible,
+.account-main :is(a, button, input):focus-visible {
+    outline: 2px solid #b61324 !important;
+    outline-offset: 2px;
+}
+
+@media (min-width: 1200px) {
+    .header-nav .notification-link {
+        margin-left: 0;
+    }
+
+    .top-header .navbar .navbar-collapse ul li :is(a, .nav-logout) {
+        padding-right: 10px;
+        padding-left: 10px;
+        white-space: nowrap;
+    }
+}
+
+.account-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.account-page .top-header {
+    position: static;
+    border-bottom: 1px solid #f0e2e3;
+}
+
+.account-main {
+    flex: 1;
+    padding: clamp(32px, 7vw, 76px) 0;
+    background: #fff7f7;
+}
+
+.account-card {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: clamp(20px, 5vw, 36px);
+    border: 1px solid #f0e2e3;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(68, 24, 25, 0.06);
+}
+
+.account-card h1 {
+    margin-bottom: 18px;
+    padding: 0;
+    font-size: clamp(25px, 6vw, 34px);
+    font-weight: 700;
+}
+
+.account-field {
+    margin: 0 0 16px;
+}
+
+.account-field label {
+    margin-bottom: 4px;
+    color: #212121;
+    font-weight: 600;
+}
+
+.account-field input {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 12px;
+    border: 1px solid #aaa2a3;
+    border-radius: 5px;
+    background: #fff;
+    color: #212121;
+    font-size: 16px;
+}
+
+.account-field input[aria-invalid="true"] {
+    border-color: #b61324;
+}
+
+.account-field-help {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.account-field-help ul {
+    padding-left: 18px;
+}
+
+.account-field-help li {
+    list-style: disc;
+}
+
+.account-card .errorlist {
+    margin: 4px 0;
+    color: #9f1421;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.account-form-errors {
+    margin-bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 5px;
+    background: #fff0f1;
+}
+
+.account-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 0 15px;
+    background: #c21728;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-button:hover {
+    background: #9f1421;
+}
+
+.account-switch {
+    margin: 18px 0 0;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.account-switch a,
+.notification-pagination a {
+    color: #a41624;
+    font-weight: 600;
+    text-decoration: underline !important;
+}
+
+.notification-inbox {
+    max-width: 700px;
+}
+
+.notification-list {
+    display: grid;
+    gap: 12px;
+}
+
+.notification-item {
+    padding: 14px 16px;
+    border: 1px solid #ebe2e3;
+    border-left: 4px solid #ebe2e3;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.notification-item-unread {
+    border-left-color: #c21728;
+    background: #fff5f5;
+}
+
+.notification-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+}
+
+.notification-meta h2 {
+    padding: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.notification-meta time {
+    margin-left: auto;
+    font-size: 13px;
+}
+
+.notification-new {
+    padding: 0 7px;
+    border-radius: 18px;
+    background: #f8e2e4;
+    color: #9f1421;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.notification-item p,
+.notification-empty {
+    margin: 8px 0 0;
+    color: #414141;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.55;
+}
+
+.notification-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px 14px;
+    margin-top: 18px;
+    font-size: 14px;
+}

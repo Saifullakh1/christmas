@@ -1,0 +1,11 @@
+{% extends 'account-base.html' %}
+
+{% block title %}Log in{% endblock %}
+
+{% block content %}
+    <section class="account-card" aria-labelledby="login-title">
+        <h1 id="login-title">Log in</h1>
+        {% include 'registration/account-form.html' with button_label='Log in' %}
+        <p class="account-switch">New here? <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create an account</a></p>
+    </section>
+{% endblock %}

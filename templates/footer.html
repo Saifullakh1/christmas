@@ -105,40 +105,29 @@
     </div>
 </div>
 <!-- end contact -->
-<!-- Start Subscribe -->
-<div class="subscribe-box">
+<section id="greetings" class="greeting-box" aria-labelledby="greeting-title">
     <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <div class="subscribe-inner text-center clearfix">
-                    <h2>Subscribe</h2>
-                    <form action="#" method="post">
-                        <div class="form-group">
-                            <input class="form-control-1" id="email-1" name="email" placeholder="Email Address"
-                                   required="" type="text">
-                        </div>
-                        <div class="form-group">
-                            <button type="submit" class="hvr-radial-out">
-                                Subscribe
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+        <div class="greeting-content">
+            <h2 id="greeting-title">Christmas greetings</h2>
+            <p>Send a festive greeting to someone’s notifications using the email address they registered with.</p>
+            {% if user.is_authenticated %}
+                <form action="{% url 'send_greeting' %}" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="{{ greeting_form.email.id_for_label }}">{{ greeting_form.email.label }}</label>
+                        {{ greeting_form.email }}
+                    </div>
+                    <button type="submit" class="greeting-button">Send a greeting</button>
+                </form>
+            {% else %}
+                {% url 'index' as home_url %}
+                <a class="greeting-button" href="{% url 'login' %}?next={{ home_url|add:'#greetings'|urlencode }}">Log in to send a greeting</a>
+            {% endif %}
+            {% for message in messages %}
+                <div class="greeting-feedback" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</div>
+            {% endfor %}
         </div>
     </div>
-</div>
-<!-- End Subscribe -->
+</section>
 
-<!-- Start Footer -->
-<footer class="footer-box">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-12">
-                <p class="footer-company-name">All Rights Reserved. &copy; 2018 <a href="#">Evento Christmas</a> Design
-                    By : <a href="https://html.design/">html design</a></p>
-            </div>
-        </div>
-    </div>
-</footer>
-<!-- End Footer -->
+{% include 'site-footer.html' %}

@@ -23,11 +23,11 @@
     <!-- Pogo Slider CSS -->
     <link rel="stylesheet" href="{% static 'css/pogo-slider.min.css' %}">
     <!-- Site CSS -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
     <!-- Responsive CSS -->
     <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="{% static 'css/custom.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}?v=6">
 
     <!--[if lt IE 9]>
     <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
@@ -38,6 +38,7 @@
 <body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
 
 {% include 'navbar.html' %}
+{% include 'banner.html' %}
 
 <!-- wish -->
 <div id="wish" class="about-box" style="padding-bottom: 0;">
@@ -259,6 +260,6 @@
 <script src="{% static 'js/contact-form-script.js' %}?v=5"></script>
 <script src="{% static 'js/isotope.min.js' %}"></script>
 <script src="{% static 'js/images-loded.min.js' %}"></script>
-<script src="{% static 'js/custom.js' %}"></script>
+<script src="{% static 'js/custom.js' %}?v=2"></script>
 </body>
 </html>

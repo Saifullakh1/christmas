@@ -1,19 +1,19 @@
 {% load static %}
-<!-- LOADER -->
-<div id="preloader">
-    <div class="loader">
-        <div class="box"></div>
-        <div class="box"></div>
-    </div>
-</div><!-- end loader -->
-<!-- END LOADER -->
-
-<!-- Start header -->
+{% url 'index' as home_url %}
+{% with page=request.resolver_match.url_name %}
 <header class="top-header">
-    <nav class="navbar header-nav navbar-expand-lg">
+    <nav class="navbar header-nav navbar-expand-xl" aria-label="Main navigation">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'index' %}#home">
-                <img src="{% static 'images/logo.png' %}" alt="image">
+            <a class="navbar-brand" href="{{ home_url }}#home">
+                <img src="{% static 'images/logo.png' %}" alt="Evento Christmas home">
+            </a>
+            <a class="notification-link" href="{% url 'notifications' %}"
+               aria-label="Notifications{% if unread_notification_count %}, {{ unread_notification_count }} unread{% endif %}"
+               {% if page == 'notifications' %}aria-current="page"{% endif %}>
+                <i class="fa fa-bell-o" aria-hidden="true"></i>
+                {% if unread_notification_count %}
+                    <span class="notification-count" aria-hidden="true">{% if unread_notification_count > 99 %}99+{% else %}{{ unread_notification_count }}{% endif %}</span>
+                {% endif %}
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-wd"
                     aria-controls="navbar-wd" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,38 +23,27 @@
             </button>
             <div class="collapse navbar-collapse justify-content-end" id="navbar-wd">
                 <ul class="navbar-nav">
-                    <li><a class="nav-link active" href="#home">Home</a></li>
-                    <li><a class="nav-link" href="#wish">Wish</a></li>
-                    <li><a class="nav-link" href="#b-deals">Best deals</a></li>
-                    <li><a class="nav-link" href="#donate">Donate</a></li>
-                    <li><a class="nav-link" href="#testi">Testimonial</a></li>
-                    <li><a class="nav-link" href="#contact">Contact</a></li>
+                    <li><a class="nav-link{% if page == 'index' %} active{% endif %}" href="{{ home_url }}#home" data-target="#home">Home</a></li>
+                    <li><a class="nav-link" href="{{ home_url }}#wish" data-target="#wish">Wish</a></li>
+                    <li><a class="nav-link" href="{{ home_url }}#b-deals" data-target="#b-deals">Best deals</a></li>
+                    <li><a class="nav-link" href="{{ home_url }}#donate" data-target="#donate">Donate</a></li>
+                    <li><a class="nav-link" href="{{ home_url }}#testi" data-target="#testi">Testimonial</a></li>
+                    <li><a class="nav-link" href="{{ home_url }}#contact" data-target="#contact">Contact</a></li>
+                    <li><a class="nav-link" href="{{ home_url }}#greetings" data-target="#greetings">Greetings</a></li>
+                    {% if user.is_authenticated %}
+                        <li>
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button class="nav-link nav-logout" type="submit">Log out</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a class="nav-link{% if page == 'login' %} active{% endif %}" href="{% url 'login' %}"{% if page == 'login' %} aria-current="page"{% endif %}>Log in</a></li>
+                        <li><a class="nav-link{% if page == 'register' %} active{% endif %}" href="{% url 'register' %}"{% if page == 'register' %} aria-current="page"{% endif %}>Sign up</a></li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
     </nav>
 </header>
-<!-- End header -->
-
-<!-- Start Banner -->
-<div class="ulockd-home-slider">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="pogoSlider" id="js-main-slider">
-
-                {% for slide in slides %}
-
-                    <div class="pogoSlider-slide"
-                            style="background-image: url('{{ slide.image.url }}');">
-
-                        
-
-                    </div>
-
-                {% endfor %}
-
-            </div>
-        </div>
-    </div>
-</div>
-<!-- End Banner -->
+{% endwith %}

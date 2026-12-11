@@ -1,0 +1,18 @@
+<div id="preloader">
+    <div class="loader">
+        <div class="box"></div>
+        <div class="box"></div>
+    </div>
+</div>
+
+<div class="ulockd-home-slider">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="pogoSlider" id="js-main-slider">
+                {% for slide in slides %}
+                    <div class="pogoSlider-slide" style="background-image: url('{{ slide.image.url }}');"></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

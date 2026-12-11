@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db import models
 
 
@@ -29,8 +30,8 @@ class Testimonial(models.Model):
     def __str__(self):
         return self.title
     class Meta:
-        verbose_name = 'письмо'
-        verbose_name_plural = 'письмо'
+        verbose_name = 'Отзыв'
+        verbose_name_plural = 'Отзывы'
 
     
 class Donate(models.Model):
@@ -44,4 +45,31 @@ class Donate(models.Model):
     class Meta:
         verbose_name = 'Пожертвование'
         verbose_name_plural = 'Пожертвования'
-    
+
+
+class Subscribe(models.Model):
+    email = models.EmailField(unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.email
+
+    class Meta:
+        verbose_name = 'Подписка'
+        verbose_name_plural = 'Подписки'
+
+
+class Notification(models.Model):
+    recipient = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='notifications'
+    )
+    sender = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['-created_at', '-pk']
+        indexes = [models.Index(fields=['recipient', 'is_read'])]
+        verbose_name = 'Уведомление'
+        verbose_name_plural = 'Уведомления'

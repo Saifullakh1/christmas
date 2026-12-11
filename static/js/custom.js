@@ -106,7 +106,7 @@
     ................................................. */
 	
 	$('a[href*="#"]:not([href="#"])').on('click', function() {
-		if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'') || location.hostname == this.hostname) {
+		if (location.pathname === this.pathname && location.host === this.host && location.search === this.search) {
 		  var target = $(this.hash);
 			  target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
 			  if (target.length) {

@@ -1338,50 +1338,86 @@ select.form-control:not([size]):not([multiple]){
 
 
 /*------------------------------------------------------------------
-    Subscribe
+    Greetings
 -------------------------------------------------------------------*/
 
-.subscribe-box {
-    padding: 70px 0px;
+.greeting-box {
+    padding: clamp(48px, 7vw, 70px) 0;
     background: #e91327;
+    color: #fff;
+    scroll-margin-top: 110px;
 }
 
-.subscribe-inner{
-	max-width: 500px;
-	width: 100%;
-	margin: 0 auto;
+.greeting-content {
+    max-width: 580px;
+    margin: 0 auto;
+    text-align: center;
 }
 
-.subscribe-inner h2 {
-    font-size: 80px;
+.greeting-content h2 {
+    font-size: clamp(42px, 7vw, 74px);
     font-weight: 600;
-    color: #ffffff;
+    color: inherit;
     font-family: 'Great Vibes', cursive;
     padding: 0;
 }
 
-.subscribe-inner p{
-	color: #cccccc;
+.greeting-content p {
+    margin: 8px auto 22px;
+    line-height: 1.55;
+    font-weight: 400;
 }
 
-.subscribe-inner .form-group .form-control-1{
-	width: 100%;
-	padding: 12px 15px;
-	border-radius: 0px;
-	border: none;
+.greeting-content .form-group {
+    max-width: 500px;
+    margin: 0 auto 16px;
+    text-align: left;
 }
 
-.subscribe-inner .form-group button {
+.greeting-content label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.greeting-content input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
     border-radius: 0;
-    transition: .2s;
-    padding: 10px 18px;
-    background: #222;
-    color: #ffffff;
     border: none;
+    color: #212121;
+}
+
+.greeting-button {
+    display: inline-block;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 0 15px;
+    background: #222;
+    color: #fff;
     cursor: pointer;
-    font-weight: 300;
-    letter-spacing: 0.1px;
-    border-radius: 0 15px 0 15px;
+    font-weight: 600;
+}
+
+.greeting-button:hover {
+    background: #111;
+    color: #fff;
+}
+
+.greeting-content input:focus-visible,
+.greeting-button:focus-visible {
+    outline: 2px solid #fff !important;
+    outline-offset: 3px;
+}
+
+.greeting-feedback {
+    max-width: 500px;
+    margin: 18px auto 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #fff;
+    color: #222;
 }
 
 .about-main-info h2 img {

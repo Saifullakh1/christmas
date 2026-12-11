@@ -13,3 +13,9 @@
 
 
 1. Run `python3 manage.py runserver` you should have running app in your machine
+
+## In-app holiday greetings
+
+Run `python manage.py migrate` before starting the server with the new pages.
+
+Create two accounts with different email addresses. While signed into one account, enter the other account's email address in the greeting form. Sign into the recipient's account and open the bell in the header to read the greeting. Delivery uses the site's notifications, so SMTP setup is unnecessary.

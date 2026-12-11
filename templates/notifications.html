@@ -1,0 +1,32 @@
+{% extends 'account-base.html' %}
+
+{% block title %}Notifications{% endblock %}
+
+{% block content %}
+    <section class="account-card notification-inbox" aria-labelledby="notification-title">
+        <h1 id="notification-title">Notifications</h1>
+        {% if notifications %}
+            <ul class="notification-list">
+                {% for notification in notifications %}
+                    <li class="notification-item{% if not notification.is_read %} notification-item-unread{% endif %}">
+                        <div class="notification-meta">
+                            <h2>{% if notification.sender %}From {{ notification.sender.get_username }}{% else %}Christmas greeting{% endif %}</h2>
+                            {% if not notification.is_read %}<span class="notification-new">New</span>{% endif %}
+                            <time datetime="{{ notification.created_at|date:'c' }}">{{ notification.created_at|date:'j M Y, H:i' }}</time>
+                        </div>
+                        <p>{{ notification.message|linebreaksbr }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if page_obj.has_other_pages %}
+                <nav class="notification-pagination" aria-label="Notifications pages">
+                    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" rel="prev">Previous</a>{% endif %}
+                    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" rel="next">Next</a>{% endif %}
+                </nav>
+            {% endif %}
+        {% else %}
+            <p class="notification-empty">You don’t have any notifications yet.</p>
+        {% endif %}
+    </section>
+{% endblock %}
