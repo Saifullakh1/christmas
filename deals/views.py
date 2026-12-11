@@ -109,6 +109,7 @@ def subscribe(request):
             subject='Merry Christmas! 🎄',
             message=(
                 'Happy New Year! \n\n'
+                'I wish you good mark!'
             ),
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[email],
