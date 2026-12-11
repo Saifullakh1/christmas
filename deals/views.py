@@ -25,8 +25,6 @@ def subscribe(request):
     if request.method == 'POST':
         email = request.POST.get('email', '').strip()
         if email:
-            # Если добавишь модель подписчиков, сохранение будет здесь:
-            # Subscriber.objects.get_or_create(email=email)
             messages.success(request, 'Подписка оформлена!')
         else:
             messages.error(request, 'Введите корректный email.')
