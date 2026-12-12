@@ -11,10 +11,39 @@ $("#contactForm").validator().on("submit", function (event) {
 });
 
 
+
 function submitForm(){
     var $form = $("#contactForm");
     var $button = $("#submit");
+
     $button.prop("disabled", true);
+
+    $.ajax({
+        type: "POST",
+        url: $form.attr("action"),
+        data: new FormData($form[0]),
+        processData: false,
+        contentType: false,
+        dataType: "json"
+    }).done(function (data) {
+        if (data.success) {
+            formSuccess();
+            addTestimonial(data);
+        } else {
+            formError();
+            submitMSG(false, data.message || "Something went wrong.");
+        }
+    }).fail(function (xhr) {
+        var msg = (xhr.responseJSON && xhr.responseJSON.message)
+            || "Something went wrong. Please try again.";
+
+        formError();
+        submitMSG(false, msg);
+    }).always(function () {
+        $button.prop("disabled", false);
+    });
+}
+
 
     // отправляем форму в Django (deals.views.testimonial_add) вместе с фото и csrf-токеном
     $.ajax({
@@ -126,12 +155,13 @@ function showPhoto(file){
     }
 }
 
+
 function formSuccess(){
     $("#contactForm")[0].reset();
     showPhoto(null);
-    // надпись об успешной отправке не показываем, только убираем прошлую ошибку
-    $("#msgSubmit").removeClass().addClass("h3 text-center hidden").text("");
+    submitMSG(true, "Thank you! Your message was sent successfully.");
 }
+
 
 function formError(){
     $("#contactForm").removeClass().addClass('shake animated').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function(){

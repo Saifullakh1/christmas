@@ -3,3 +3,11 @@ __pycache__/
 env/
 .idea/
 media/
+
+# Database backups
+db_backup_before_migration_repair.sqlite3
+db_backup_before_migrations.sqlite3
+
+# Migration backups
+deals/migrations_archive_before_repair/
+deals/migrations_backup/

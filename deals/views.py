@@ -1,12 +1,7 @@
-import os
-import re
-
-from django.core.exceptions import ValidationError
-from django.core.validators import validate_email
+from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
-from django.shortcuts import render
-from django.views.decorators.http import require_POST
-from .models import Deal, Donate, Slides, Testimonial
+
+from .models import Deal, Donate, Slides, Testimonial, ContactMessage
 
 
 def index(request):
@@ -14,61 +9,55 @@ def index(request):
     donates = Donate.objects.all()
     slides = Slides.objects.all()
     testimonials = Testimonial.objects.all()
-    return render(request, 'index.html', context={
+
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        email = request.POST.get("email", "").strip()
+        phone = request.POST.get("number", "").strip()
+        message = request.POST.get("message", "").strip()
+        photo = request.FILES.get("photo")
+
+        if not name or not email or not phone or not message:
+            return JsonResponse({
+                "success": False,
+                "message": "Please fill in all required fields."
+            }, status=400)
+
+        # Сохраняем контактные данные
+        ContactMessage.objects.create(
+            name=name,
+            email=email,
+            phone=phone,
+            message=message
+        )
+
+        # Создаём новый отзыв
+        testimonial = Testimonial.objects.create(
+            title=name,
+            image=photo,
+            description=message
+        )
+
+        return JsonResponse({
+            "success": True,
+            "title": testimonial.title,
+            "description": testimonial.description,
+            "image": testimonial.image.url if testimonial.image else ""
+        })
+
+    context = {
         'deals': deals,
         'donates': donates,
         'slides': slides,
-        'testimonials': testimonials
-        
-    })
+        'testimonials': testimonials,
+    }
 
-
-PHOTO_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.gif', '.webp'}
-PHOTO_MAX_SIZE = 5 * 1024 * 1024 
-PHONE_RE = re.compile(r'^\+?[0-9\s\-()]{7,20}$')
-
-
-@require_POST
-def testimonial_add(request):
-    name = request.POST.get('name', '').strip()
-    email = request.POST.get('email', '').strip()
-    phone = request.POST.get('number', '').strip()
-    message = request.POST.get('message', '').strip()
-
-    if not name or not message:
-        return JsonResponse({'status': 'error', 'message': 'Please enter your name and message.'}, status=400)
-    try:
-        validate_email(email)
-    except ValidationError:
-        return JsonResponse({'status': 'error', 'message': 'Please enter email.'}, status=400)
-
-    digits = re.sub(r'\D', '', phone)
-    if not PHONE_RE.match(phone) or not 7 <= len(digits) <= 15:
-        return JsonResponse({'status': 'error', 'message': 'Please enter phone number.'}, status=400)
-
-    photo = request.FILES.get('photo')
-    if photo:
-        ext = os.path.splitext(photo.name)[1].lower()
-        if ext not in PHOTO_EXTENSIONS or not (photo.content_type or '').startswith('image/'):
-            return JsonResponse({'status': 'error', 'message': 'Photo must be JPG, PNG, GIF or WEBP.'}, status=400)
-        if photo.size > PHOTO_MAX_SIZE:
-            return JsonResponse({'status': 'error', 'message': 'Photo must be smaller than 5 MB.'}, status=400)
-
-    testimonial = Testimonial.objects.create(
-        title=name[:500],
-        description=message,
-        email=email,
-        phone=phone[:50],
-        image=photo,
-    )
-    return JsonResponse({
-        'status': 'success',
-        'title': testimonial.title,
-        'description': testimonial.description,
-        'image': testimonial.image.url if testimonial.image else '',
-    })
+    return render(request, 'index.html', context)
 
 
 def detail(request, id):
-    deal = Deal.objects.get(id=id)
-    return render(request, 'detail.html', {"deal": deal})
+    deal = get_object_or_404(Deal, id=id)
+
+    return render(request, 'detail.html', {
+        'deal': deal
+    })
