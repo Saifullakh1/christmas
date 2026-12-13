@@ -1,10 +1,15 @@
+
 import os
 import re
+
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.core.mail import send_mail
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
+
 from .models import Deal, Donate, Slides, Subscriber, Testimonial
 
 
@@ -13,12 +18,12 @@ def index(request):
     donates = Donate.objects.all()
     slides = Slides.objects.all()
     testimonials = Testimonial.objects.all()
+
     return render(request, 'index.html', context={
         'deals': deals,
         'donates': donates,
         'slides': slides,
         'testimonials': testimonials
-
     })
 
 
@@ -45,20 +50,25 @@ def testimonial_add(request):
     except ValidationError:
         return JsonResponse({
             'status': 'error',
-            'message': 'Please enter email.'
+            'message': 'Please enter a valid email.'
         }, status=400)
 
     digits = re.sub(r'\D', '', phone)
+
     if not PHONE_RE.match(phone) or not 7 <= len(digits) <= 15:
         return JsonResponse({
             'status': 'error',
-            'message': 'Please enter phone number.'
+            'message': 'Please enter a valid phone number.'
         }, status=400)
 
     photo = request.FILES.get('photo')
+
     if photo:
         ext = os.path.splitext(photo.name)[1].lower()
-        if ext not in PHOTO_EXTENSIONS or not (photo.content_type or '').startswith('image/'):
+
+        if ext not in PHOTO_EXTENSIONS or not (
+            photo.content_type or ''
+        ).startswith('image/'):
             return JsonResponse({
                 'status': 'error',
                 'message': 'Photo must be JPG, PNG, GIF or WEBP.'
@@ -77,6 +87,7 @@ def testimonial_add(request):
         phone=phone[:50],
         image=photo,
     )
+
     return JsonResponse({
         'status': 'success',
         'title': testimonial.title,
@@ -103,7 +114,28 @@ def subscribe(request):
         }, status=400)
 
     Subscriber.objects.get_or_create(email=email)
-    return JsonResponse({
-        'status': 'success',
-        'message': 'You are subscribed successfully!'
-    })
+
+    try:
+        send_mail(
+            subject='Merry Christmas! 🎄',
+            message=(
+                'Happy New Year!\n\n'
+                'I wish you good marks!'
+            ),
+            from_email=settings.DEFAULT_FROM_EMAIL or None,
+            recipient_list=[email],
+            fail_silently=False,
+        )
+
+        return JsonResponse({
+            'status': 'success',
+            'message': 'You are subscribed successfully!'
+        })
+
+    except Exception as e:
+        print('EMAIL ERROR:', repr(e))
+
+        return JsonResponse({
+            'status': 'error',
+            'message': 'Subscription saved, but email could not be sent.'
+        }, status=503)
