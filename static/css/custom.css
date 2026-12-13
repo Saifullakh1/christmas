@@ -193,3 +193,28 @@ figure.effect-service.deal-card:hover figcaption p.deal-desc {
 #client_slider .carousel-control-next {
     right: 0;
 }
+
+/* ---------- 3D Squishy кнопки ---------- */
+
+.squishy-btn {
+    display: inline-block;
+    box-shadow: 0 8px 0 #a10d1b;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.squishy-btn:hover,
+.squishy-btn:focus-visible {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #a10d1b;
+}
+
+.squishy-btn:active {
+    transform: translateY(7px);
+    box-shadow: 0 1px 0 #a10d1b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .squishy-btn {
+        transition: none;
+    }
+}
