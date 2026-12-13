@@ -1,13 +1,16 @@
+
 import os
 import re
+
 from django.conf import settings
-from django.core.mail import send_mail
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.core.mail import send_mail
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
-from .models import Deal, Donate, Slides, Testimonial
+
+from .models import Deal, Donate, Slides, Subscriber, Testimonial
 
 
 def index(request):
@@ -21,7 +24,6 @@ def index(request):
         'donates': donates,
         'slides': slides,
         'testimonials': testimonials
-
     })
 
 
@@ -111,6 +113,8 @@ def subscribe(request):
             'message': 'Please enter a valid email address.'
         }, status=400)
 
+    Subscriber.objects.get_or_create(email=email)
+
     try:
         send_mail(
             subject='Merry Christmas! 🎄',
@@ -125,7 +129,7 @@ def subscribe(request):
 
         return JsonResponse({
             'status': 'success',
-            'message': ' sent successfully!'
+            'message': 'You are subscribed successfully!'
         })
 
     except Exception as e:
@@ -133,5 +137,5 @@ def subscribe(request):
 
         return JsonResponse({
             'status': 'error',
-            'message': 'error'
+            'message': 'Subscription saved, but email could not be sent.'
         }, status=503)
