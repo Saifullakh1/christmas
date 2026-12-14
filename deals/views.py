@@ -2,6 +2,10 @@ from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 
 from .models import Deal, Donate, Slides, Testimonial, ContactMessage
+from django.conf import settings
+from django.core.mail import send_mail
+from django.views.decorators.http import require_POST
+from .models import Subscriber
 
 
 def index(request):
@@ -61,3 +65,46 @@ def detail(request, id):
     return render(request, 'detail.html', {
         'deal': deal
     })
+
+
+@require_POST
+def subscribe(request):
+    email = request.POST.get("email", "").strip()
+
+    if not email:
+        return JsonResponse({
+            "success": False,
+            "message": "Please enter your email."
+        }, status=400)
+
+    subscriber, created = Subscriber.objects.get_or_create(
+        email=email
+    )
+
+    if not created:
+        return JsonResponse({
+            "success": False,
+            "message": "This email is already subscribed."
+        }, status=400)
+
+    try:
+        send_mail(
+            subject="New Christmas Website Subscriber",
+            message=f"A new person subscribed!\n\nEmail: {email}",
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[settings.EMAIL_HOST_USER],
+            fail_silently=False,
+        )
+
+        return JsonResponse({
+            "success": True,
+            "message": "You have subscribed successfully!"
+        })
+
+    except Exception as error:
+        print("EMAIL ERROR:", str(error))
+
+        return JsonResponse({
+            "success": True,
+            "message": "Subscription saved, but email notification could not be sent."
+        })

@@ -45,25 +45,7 @@ function submitForm(){
 }
 
 
-    // отправляем форму в Django (deals.views.testimonial_add) вместе с фото и csrf-токеном
-    $.ajax({
-        type: "POST",
-        url: $form.attr("action"),
-        data: new FormData($form[0]),
-        processData: false,
-        contentType: false,
-        dataType: "json"
-    }).done(function (data) {
-        formSuccess();
-        addTestimonial(data);
-    }).fail(function (xhr) {
-        var msg = (xhr.responseJSON && xhr.responseJSON.message) || "Something went wrong. Please try again.";
-        formError();
-        submitMSG(false, msg);
-    }).always(function () {
-        $button.prop("disabled", false);
-    });
-}
+   
 
 // добавляет только что отправленный отзыв в слайдер Testimonial и показывает его
 function addTestimonial(data){
